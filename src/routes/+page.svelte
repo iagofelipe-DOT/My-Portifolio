@@ -16,29 +16,38 @@ import Mediaplayer from '$lib/mediaplayer.svelte';
 import { supabase } from '$lib/supabase.js'; 
 import { onMount } from 'svelte';
 import { fade, fly } from 'svelte/transition';
+import { innerWidth, innerHeight } from 'svelte/reactivity/window';
 import './layout.css';
 
+  let width = innerWidth.current;
+  let abaAtiva = '';
+  let conteudoCentral = ''; 
+  let isDesktop = true;
+
+  width <= 768 ? isDesktop = false : isDesktop = true
+  isDesktop ? (conteudoCentral = 'sobre-mim', abaAtiva = '') : (conteudoCentral = '', abaAtiva ='')
   
-  let abaAtiva = 'sobre-mim';
-  let conteudoCentral = 'sobre-mim';
   let alturaAbaDinamica = '0px';
 
   let telaPronta = false
   let linkFotoPerfil = '';
   let linkFundo = '';
-  let textoIntroducao = "Carregando bio..."
+  let linkArraste = '';
+  let textoIntroducao = "Carregando..."
+
+  
 
   onMount(async () => { 
     telaPronta = true 
-    const { data, error } = await supabase
-      .from('perfil')
-      .select('introducao')
-      .limit(1)
-      .single();
+      const { data, error } = await supabase
+        .from('perfil')
+        .select('introducao')
+        .limit(1)
+        .single();
 
-    if (data && !error) {
-      textoIntroducao = data.introducao;
-    }
+      if (data && !error) {
+        textoIntroducao = data.introducao;
+      }
   });
 
   function carregarImagens(){
@@ -52,14 +61,21 @@ import './layout.css';
 
 
     const { data: backgroundData } = supabase.storage
-
       .from('portfolio-assets')
       .getPublicUrl('background.jpg');
 
     linkFundo = backgroundData.publicUrl;
 
+    if(width <= 768){
+      const { data: animatedScroll } = supabase.storage
+        .from('portfolio-assets')
+        .getPublicUrl('scrollable.gif');
+    
+      linkArraste = animatedScroll.publicUrl;
+    }
+
   }
-  
+
   function mudarAba(nomeDaAba) {
 
     // Toggle logic
@@ -84,6 +100,8 @@ import './layout.css';
       alturaAbaDinamica = '800px'; 
     } else if (nomeDaAba === 'contato') {
       alturaAbaDinamica = '100px';
+    }else if (nomeDaAba === 'changelog'){
+      alturaAbaDinamica = '0px';
     }
 
   }
@@ -93,14 +111,15 @@ import './layout.css';
 </script>
 
 <div class="pagina-fundo" style="background-image: url('{linkFundo}'); background-size: contain; background-position: right bottom; background-repeat: no-repeat;">
+  
   {#if telaPronta}
   <div class="portfolio-container" in:fly={{ y: 100, duration: 1000}}>
     
     <aside class="menu-lateral">
-      <div class="espaco-topo-menu"></div>
+      <div class="espaco-topo-menu" style="background-image: url('{linkArraste}'); background-size: contain; background-position: left; background-repeat: stretch;"></div> 
       
       <div class="lista-abas">
-        <button class:ativo={abaAtiva === 'sobre-mim'} on:click={() => mudarAba('sobre-mim')}>Sobre Mim </button>
+        <button class:ativo={abaAtiva === 'sobre-mim'} on:click={() => mudarAba('sobre-mim')}>Sobre</button>
         <button class:ativo={abaAtiva === 'posts'} on:click={() => mudarAba('posts')}>Posts</button>
         <button class:ativo={abaAtiva === 'projetos'} on:click={() => mudarAba('projetos')}>Projetos</button>
         <button class:ativo={abaAtiva === 'midia'} on:click={() => mudarAba('midia')}>Mídia</button>
@@ -109,7 +128,8 @@ import './layout.css';
 
       
     </aside>
-    
+
+    {#if conteudoCentral !== '' }
     <main class="conteudo-principal">
       
     <Header linkFotoPerfil={linkFotoPerfil}/>
@@ -145,7 +165,6 @@ import './layout.css';
           <h2 style="font-family: 'VT323', sans-serif;font-weight: 0; font-style: normal; letter-spacing:20px;">Whereas disregard and contempt for human rights have resulted</h2>
           <hr>
           <GitAPI/>
-
         {/if}
 
       </section>
@@ -177,11 +196,33 @@ import './layout.css';
             <p>Você clicou na aba: <strong>{abaAtiva}</strong>.</p>
 
           </div>
+        
+        {:else}
+
+          <Header/>
 
         {/if}
         
       </section>
     </main>
+    {:else}
+      <Header linkFotoPerfil= {linkFotoPerfil}/>
+    {/if}
+
+    <!--{#if width < '768'}
+
+      <div style="height: 140px;"></div>
+
+    {:else}
+
+    <h1>{width}</h1>
+
+  {/if}-->
+
   </div>
   {/if}
+
+
 </div>
+
+<!--<svelte:window bind:innerWidth={width}/>-->

@@ -15,7 +15,7 @@
 </header>
 
 <style>
-    
+
   .cabecalho {
     display: flex;
     align-items: center;
@@ -45,5 +45,19 @@
     font-size: 12px;
     color: #aaa;
   }
+
+  @media (max-width: 768px) {
+
+    .avatar {
+      width: 200px; 
+      height: 100px;
+      border-radius: 100%;
+      object-fit: cover;
+      margin: 10 auto;
+      display: block;
+      
+    }
+
+}
 
 </style>
