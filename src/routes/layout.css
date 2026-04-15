@@ -20,10 +20,11 @@
 
   .pagina-fundo {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    padding: 20px;
+    padding: 10px;
     box-sizing: border-box;
   }
 
@@ -163,10 +164,18 @@
     padding: 20px;
   }
   
+  .conteudo-contato {
+    padding: 20px; 
+    display: flex; 
+    gap: 20px; 
+    align-items: center;
+  }
+
 @media (max-width: 768px) {
-  
+
   .pagina-fundo {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     min-height: 100vh;
@@ -175,6 +184,7 @@
   }
 
   .portfolio-container {
+    height: auto;
     display: flex;
     flex-direction: column;
     height: auto; 
@@ -199,6 +209,7 @@
   .espaco-topo-menu {
     height: 50px;
     border: 1px solid #fff;
+    transition: height 0.2s ease-in-out;
   }
 
   .lista-abas {
@@ -227,4 +238,22 @@
     letter-spacing: 2px;
   }
 
+  .aba-dinamica {
+    border-top: 1px solid #fff;
+
+    transition: height 0.4s ease-in-out;
+    overflow: hidden; 
+    background-color: #050505; 
+  }
+
+  .conteudo-contato {
+    position: relative;
+    z-index: 10;
+    margin-top: 20px;
+    padding: 15px;
+    flex-direction: row; 
+    justify-content: center;
+    text-align: center;
+  }
+   
 }

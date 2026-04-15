@@ -49,7 +49,8 @@
   @media (max-width: 768px) {
 
     .avatar {
-      width: 200px; 
+      min-width: 100px;
+      max-width: 100px;
       height: 100px;
       border-radius: 100%;
       object-fit: cover;

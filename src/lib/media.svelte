@@ -1,5 +1,6 @@
 <script>
 // @ts-nocheck
+  export let isDesktop;
 
   import { supabase } from '$lib/supabase.js';
   import { onMount } from 'svelte';
@@ -7,6 +8,7 @@
 
   let listaMidias = [];
   let carregando = true;
+  let imagemSelecionadaUrl = null;
 
   onMount(async () => {
 
@@ -20,7 +22,7 @@
     if (data) {
       
       listaMidias = data
-        .filter(arquivo => arquivo.name !== '.emptyFolderPlaceholder') // O Supabase cria isso as vezes
+        .filter(arquivo => arquivo.name !== '.emptyFolderPlaceholder' && !arquivo.name.endsWith('.mp3'))
         .map(arquivo => {
           const { data: linkData } = supabase.storage.from('general-media').getPublicUrl(arquivo.name);
           return {
@@ -30,7 +32,11 @@
         });
     }
     carregando = false;
+
+    isDesktop ? window.scrollTo({ top: 0, behavior: 'smooth' }) : window.scrollTo({ top: 800, behavior: 'smooth' });
+  
   });
+  
 </script>
 
 <div class="conteudo-midia">
@@ -131,9 +137,38 @@
     transition: opacity 0.3s;
   }
 
-
   .quadrado-midia:hover .legenda {
     opacity: 1;
   }
 
+@media (max-width: 768px) {
+
+    .conteudo-midia {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+      padding: 20px;
+      box-sizing: border-box;
+      overflow:hidden;
+      display: block;
+      position: relative; 
+      z-index: 10;
+      margin-top: 20px; 
+      padding: 10px;
+    }
+
+    .galeria-grid {
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 10px;
+    }
+
+    .quadrado-midia {
+      width: 130px; 
+      height: 130px;
+    }
+  }
+    
 </style>
