@@ -13,6 +13,7 @@ import GitAPI from '$lib/gitAPI.svelte';
 import Header from '$lib/header.svelte';
 import Media from '$lib/media.svelte';
 import Mediaplayer from '$lib/mediaplayer.svelte';
+import Changelog from '$lib/changelog.svelte';
 import { supabase } from '$lib/supabase.js'; 
 import { onMount } from 'svelte';
 import { blur, fade, fly } from 'svelte/transition';
@@ -95,7 +96,7 @@ import './layout.css';
     }
     abaAtiva = nomeDaAba;
 
-    if (nomeDaAba === 'sobre-mim' || nomeDaAba === 'posts' || nomeDaAba === 'projetos') {
+    if (nomeDaAba === 'sobre-mim' || nomeDaAba === 'posts' || nomeDaAba === 'projetos' || nomeDaAba === 'changelog') {
       conteudoCentral = nomeDaAba;
     }
 
@@ -142,6 +143,7 @@ import './layout.css';
         <button class:ativo={abaAtiva === 'projetos'} on:click={() => mudarAba('projetos')}>Projetos</button>
         <button class:ativo={abaAtiva === 'midia'} on:click={() => mudarAba('midia')}>Mídia</button>
         <button class:ativo={abaAtiva === 'contato'} on:click={() => mudarAba('contato')}>Contato</button>
+        <button class:ativo={abaAtiva === 'changelog'} on:click={() => mudarAba('changelog')}>Changelog</button>
       </div>
 
       
@@ -187,6 +189,11 @@ import './layout.css';
             {/if}
             <hr>
             <GitAPI/>
+
+          {:else if conteudoCentral === 'changelog'}
+            <div class= "desktop-only">
+              <Changelog/>
+            </div>"
           {/if}
 
         </section>
@@ -254,13 +261,18 @@ import './layout.css';
         
         {/if} 
       </section>
-
+      
     {/if}
 
-    {:else if conteudoCentral == ''}
-      <Header linkFotoPerfil={linkFotoPerfil}/>
-    {/if}
-
+  {:else if conteudoCentral == ''}
+    <Header linkFotoPerfil={linkFotoPerfil}/>
+  {/if}
+  
+  </div>  
+  <hr>
+  <div class="mobile-only" in:fly={{ y: 100, duration: 1000}}>
+    <hr style="border: 1px solid #222; margin: 40px 0;" />
+    <Changelog />
     <!--{#if width < '768'}
 
       <div style="height: 140px;"></div>
@@ -272,11 +284,9 @@ import './layout.css';
   {/if}-->
 
   </div>
-  <h6 style={ abaAtiva == '' ? "height: 100%" : "opacity: 0" } in:fly={{ y: 100, duration: 1000}} out:blur={{amount: 20, duration: 300}}>Made with love (and Svelte)</h6>
-  <footer in:fly={{ y: 100, duration: 1000}}><h6 style={ abaAtiva == '' ? "height: 100%" : "visibility:hidden" }>V1.2 (Unstable, expect bugs)</h6></footer>
+  <h6 style={ abaAtiva == '' ? "height: 100%; color: #5c5c5c;" : "opacity: 0" } in:fly={{ y: 100, duration: 1000}} out:blur={{amount: 20, duration: 300}}>Made with love (and Svelte)</h6>
+  <footer in:fly={{ y: 100, duration: 1000}}><h6 style={ abaAtiva == '' ? "height: 100%; color: #5c5c5c;" : "visibility:hidden" } out:blur={{amount: 20, duration: 300}}>V1.2 (Unstable, expect bugs)</h6></footer>
   {/if}
-
-  
 
 </div>
 

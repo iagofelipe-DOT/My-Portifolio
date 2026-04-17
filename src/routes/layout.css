@@ -171,6 +171,10 @@
     align-items: center;
   }
 
+  .mobile-only {
+    display: none;
+  }
+
 @media (max-width: 768px) {
 
   .pagina-fundo {
@@ -255,5 +259,15 @@
     justify-content: center;
     text-align: center;
   }
-   
+
+  .desktop-only {
+    display: none;
+  }
+
+  .mobile-only {
+    display: block;
+    width: 100%;
+    background: #000;
+    padding-bottom: 50px;
+  }
 }
